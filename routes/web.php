@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -87,3 +89,66 @@ Route::get('/jobs', function(){
 //Route::get('/test', function () {
 //    return response('Hello World')->cookie('name', 'John Doe');
 //});
+
+/*Route::get('/jobs/index', function(){
+    return view('jobs.index');
+});
+
+Route::get('/jobs/create', function(){
+    return view('jobs.create'); 
+}); 
+*/
+/*Route::get('/jobs/index', function(){
+    return view('jobs.index', [
+        'title' => 'Jobs List',
+    ]);
+});
+*/
+/*
+Route::get('/jobs/index', function(){
+    return view('jobs.index')->with('title', 'Job List');
+});
+
+Route::get('jobs/index', function(){
+    $jobs = [
+        'Web Developer',
+        'Software Engineer',
+        'System Analyst',
+        'Database Administrator',
+    ];
+   return view('jobs/index', [
+        'title' => 'Available Jobs',
+        'jobs' => $jobs
+   ]) ;
+});*/
+/*
+Route::get('/jobs/index', function(){
+     $jobs = [
+        'Software Engineer',
+        'Web Developer',
+        'Data Scientist',
+    ];
+    return view('jobs.index')->with('title', 'Jobs List')->with('jobs', $jobs);
+});
+*/
+/*
+Route::get('/jobs/index', function(){
+    $title = 'Jobs List'; 
+    $jobs = [
+        'Software Engineer',
+        'Web Developer',
+        'Data Scientist',
+    ];
+    return view('jobs.index', compact('title', 'jobs'));
+});
+*/
+
+Route::get('/jobs/index', [JobController::class, 'index']);
+Route::get('/jobs', [JobController::class, 'index']);
+Route::get('jobs/create', [JobController::class, 'create']);
+Route::post('/jobs', [JobController::class, 'store']);
+Route::get('/jobs/{id}', [JobController::class, 'show']);
+Route::get('/jobs/{id}/edit', [JobController::class, 'edit']);
+Route::put('/jobs/{id}', [JobController::class, 'update']);
+Route::delete('/jobs/{id}', [JobController::class, 'destroy']);
+Route::get('/pages/index', [HomeController::class, 'index'  ]);
