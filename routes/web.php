@@ -6,8 +6,9 @@ use App\Http\Controllers\JobController;
 use App\Http\Controllers\HomeController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
+
 
 //Route::get('/jobs', function (){
 //   return  "Avaible jobs";
