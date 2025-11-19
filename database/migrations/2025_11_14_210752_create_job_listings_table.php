@@ -11,12 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('job_listings', function (Blueprint $table) {
+      Schema::create('job_listings', function (Blueprint $table) {
         $table->id();
         $table->string('title');
         $table->text('description');
         $table->timestamps();
-       
     });
     }
 

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JobListingController;
 
 Route::get('/', function () {
     return view('home');
@@ -17,6 +18,13 @@ Route::get('/', function () {
 Route::get('/jobs', function(){
     return "<h1>Avaible Jobs</h1>";
 });
+
+Route::get('/job-listings', [JobListingController::class, 'index']);
+
+Route::get('/job-listings/create', [JobListingController::class, 'create']);
+
+Route::post('/job-listings', [JobListingController::class, 'store']);
+
 
 
 
