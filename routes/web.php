@@ -14,9 +14,6 @@ Route::get('/', function () {
 //   return  "Avaible jobs";
 //});
 
-Route::get('/jobs', function(){
-    return "<h1>Avaible Jobs</h1>";
-});
 
 
 
@@ -144,7 +141,7 @@ Route::get('/jobs/index', function(){
     return view('jobs.index', compact('title', 'jobs'));
 });
 */
-
+/*
 Route::get('/jobs/index', [JobController::class, 'index']);
 Route::get('/jobs', [JobController::class, 'index']);
 Route::get('jobs/create', [JobController::class, 'create']);
@@ -154,3 +151,5 @@ Route::get('/jobs/{id}/edit', [JobController::class, 'edit']);
 Route::put('/jobs/{id}', [JobController::class, 'update']);
 Route::delete('/jobs/{id}', [JobController::class, 'destroy']);
 Route::get('/pages/index', [HomeController::class, 'index'  ]);
+*/
+Route::resource('jobs', JobController::class);

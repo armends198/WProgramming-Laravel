@@ -2,24 +2,19 @@
 
 namespace App\Http\Controllers;
 use Illuminate\View\View; // Add this line
-
+use App\Models\Job; // Ensure this is the correct model import
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 
 class JobController extends Controller
 {
     // @desc   Show all jobs
     // @route  GET /jobs
-    public function index()
-    {
-        $title = 'Available Jobs';
-        $jobs = [
-            'Software Engineer',
-            'Web Developer',
-            'Data Scientist',
-        ];
-
-        return view('jobs/index', compact('title', 'jobs'));
-    }
+    public function index(): View
+{
+    $jobs = Job::all();
+    return view('jobs/index')->with('jobs', $jobs);
+}
 
     // @desc   Show create job form
     // @route  GET /jobs/create
@@ -30,19 +25,24 @@ class JobController extends Controller
 
     // @desc   Store a new job
     // @route  POST /jobs
-    public function store(Request $request)
-    {
-        $title = $request->input('title');
-        $description = $request->input('description');
+    public function store(Request $request): RedirectResponse
+{
+    $title = $request->input('title');
+    $description = $request->input('description');
 
-        return "Title: $title, Description: $description";
-    }
+    Job::create([
+        'title' => $title,
+        'description' => $description
+    ]);
+
+    return redirect()->route('jobs.index');
+}
 
     // @desc   Show a single job
     // @route  GET /jobs/{id}
-    public function show(string $id)
+    public function show(Job $job): View
     {
-        return "Showing job $id";
+        return view('jobs.show', compact('job'));
     }
 
     // @desc   Show the form for editing a job

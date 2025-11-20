@@ -14,8 +14,8 @@
     </h1>
     <nav class="hidden md:flex items-center space-x-4">
       <x-nav-link href="{{ url('/') }}">Home</x-nav-link>
-      <a href="{{ url('/jobs/saved') }}" class="text-white hover:underline py-2"
-        >Saved Jobs</a
+      <a href="{{ url('/jobs') }}" class="text-white hover:underline py-2"
+        > Jobs</a
       >
       <a href="{{ url('/login') }}" class="text-white hover:underline py-2"
         >Login</a
