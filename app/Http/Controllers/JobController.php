@@ -13,7 +13,7 @@ class JobController extends Controller
     public function index(): View
 {
     $jobs = Job::all();
-    return view('jobs/index')->with('jobs', $jobs);
+    return view('jobs.index', compact('jobs'));
 }
 
     // @desc   Show create job form
@@ -26,17 +26,35 @@ class JobController extends Controller
     // @desc   Store a new job
     // @route  POST /jobs
     public function store(Request $request): RedirectResponse
-{
-    $title = $request->input('title');
-    $description = $request->input('description');
+    {
+        // Validate the incoming request data
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'salary' => 'required|integer',
+            'tags' => 'nullable|string',
+            'job_type' => 'required|string',
+            'remote' => 'required|boolean',
+            'requirements' => 'nullable|string',
+            'benefits' => 'nullable|string',
+            'address' => 'nullable|string',
+            'city' => 'required|string',
+            'state' => 'required|string',
+            'zipcode' => 'required|string',
+            'contact_email' => 'required|email',
+            'contact_phone' => 'nullable|string',
+            'company_name' => 'required|string',
+            'company_description' => 'nullable|string',
+            'company_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'company_website' => 'nullable|url',
+        ]);
+          $validatedData['user_id'] = 1;
 
-    Job::create([
-        'title' => $title,
-        'description' => $description
-    ]);
+        // Create a new job listing with the validated data
+        Job::create($validatedData);
 
-    return redirect()->route('jobs.index');
-}
+        return redirect()->route('jobs.index')->with('success', 'Job listing created successfully!');
+    }
 
     // @desc   Show a single job
     // @route  GET /jobs/{id}
